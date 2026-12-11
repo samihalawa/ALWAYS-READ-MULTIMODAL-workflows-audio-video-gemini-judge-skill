@@ -1,0 +1,4 @@
+interface:
+  display_name: "Always Read Multimodal — Gemini Audio/Video Judge"
+  short_description: "Always ingest audio/video directly with Gemini (read_file or agy -p from Claude/Codex) as a strict multimodal judge before shipping."
+  default_prompt: "Use $ALWAYS-READ-MULTIMODAL-workflows-audio-video-gemini-judge-skill: send every created, modified, or audited audio/video file directly to Gemini (native read_file in Antigravity, or agy -p on Mac4 / gemini-web-cli / Gemini Files API from Claude Code & Codex) for timestamped multimodal judging and require VERDICT: PASS before shipping."
