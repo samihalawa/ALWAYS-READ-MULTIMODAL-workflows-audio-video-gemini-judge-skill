@@ -5,7 +5,7 @@ description: Mandatory cross-agent multimodal judging workflow for every task th
 
 # Always Read Multimodal — Audio & Video Gemini Judge
 
-Never judge audio, voice, video, or animated UI solely from text transcripts, STT outputs, turn-cut metadata, HTTP 200s, file size, duration, or `ffmpeg` frame grids. Every audio or video artifact created, modified, tuned, or audited must be **directly listened to or watched by Gemini** as a strict multimodal judge before claiming completion or `PASS`.
+Never judge audio, voice, video, or animated UI solely from text transcripts, `whisper-cli` or any STT proxy outputs, turn-cut metadata, HTTP 200s, file size, duration, or `ffmpeg` frame grids. Every audio or video artifact created, modified, tuned, or audited must be **directly listened to or watched by Gemini** as a strict multimodal judge before claiming completion or `PASS`.
 
 ## 1. Mandatory Trigger Scope
 
@@ -17,7 +17,7 @@ Apply this skill automatically whenever a task involves:
 
 ### A. If you ARE Antigravity / Gemini (natively multimodal)
 - Call **`read_file` directly** on the local audio or video file (`.mp3`, `.wav`, `.m4a`, `.mp4`, `.webm`, `.mov`, `.png`, `.pdf`).
-- **Forbidden:** never create `ffmpeg` frame grids, contact sheets, extracted frame dumps, or STT-only proxy scripts to inspect media.
+- **Forbidden:** never use `whisper-cli`, STT-only proxy scripts, `ffmpeg` frame grids, contact sheets, or extracted frame dumps to inspect or verify media.
 - For remote recordings (Telnyx recordings, PostHog replays, `jam.dev`, WhatsApp/GOWA voice notes), download/export the media file locally first, then call `read_file` directly on it.
 
 ### B. If you are a non-multimodal agent (Claude Code, Codex, etc.)
